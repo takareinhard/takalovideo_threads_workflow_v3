@@ -1,0 +1,2235 @@
+{
+  "name": "Threads and X Auto Post Workflow (Sanitized)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "5 8 * * *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "30 10 * * *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "20 12 * * *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "0 15 * * *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "0 18 * * *"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "30 20 * * *"
+            }
+          ]
+        }
+      },
+      "id": "583e120a-6b1e-42af-a1dd-e0e8ac525752",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -2384,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "options": {}
+      },
+      "id": "2d52943d-2c4e-4caf-898c-a81eed3892c0",
+      "name": "1. Get Counter",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2160,
+        448
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "options": {}
+      },
+      "id": "10f29944-e033-4327-bca3-d6e2b1f9b2b3",
+      "name": "2. Get Content Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1952,
+        448
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ parseInt($('1. Get Counter').item.json.counter) % 6 }}",
+                    "rightValue": 0,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "id": "4b5a8174-ca69-43d9-ad60-98dd4e498916"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ parseInt($('1. Get Counter').item.json.counter) % 6 }}",
+                    "rightValue": 1,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "id": "b57166fc-1dcf-44e0-bb63-0674dc746291"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "548d1026-d2b3-4e80-bf49-900cbbf2821c",
+                    "leftValue": "={{ parseInt($('1. Get Counter').item.json.counter) % 6 }}",
+                    "rightValue": "2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0d61c8f5-db56-494b-b99e-37d1dd01bcb1",
+                    "leftValue": "={{ parseInt($('1. Get Counter').item.json.counter) % 6 }}",
+                    "rightValue": "3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7fe83319-0699-4898-a442-ca345c917fea",
+                    "leftValue": "={{ parseInt($('1. Get Counter').item.json.counter) % 6 }}",
+                    "rightValue": "4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f1aacaa2-db52-4ee8-98fa-c548aa1dabd0",
+                    "leftValue": "={{ parseInt($('1. Get Counter').item.json.counter) % 6 }}",
+                    "rightValue": "5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "f8c9c691-d5c7-45dd-adaf-7c49cdac262e",
+      "name": "3. Switch (A/B Test)",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -1488,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.threads.net/v1.0/__REDACTED_USER_ID__/threads",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "media_type",
+              "value": "TEXT"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.text }}"
+            },
+            {
+              "name": "access_token",
+              "value": "__REDACTED_ACCESS_TOKEN__"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1328,
+        448
+      ],
+      "id": "5dfeda59-947e-43b3-b818-ae9d7cc3464a",
+      "name": "HTTP Request",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -1744,
+        448
+      ],
+      "id": "f9916867-e4f5-4e08-b852-c83c0cc266e1",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.threads.net/v1.0/__REDACTED_USER_ID__/threads_publish",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "creation_id",
+              "value": "={{ $json.body.id }}"
+            },
+            {
+              "name": "access_token",
+              "value": "__REDACTED_ACCESS_TOKEN__"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1536,
+        448
+      ],
+      "id": "eef886c1-8286-46e8-9bac-646bb1a927fa",
+      "name": "HTTP Request1",
+      "retryOnFail": true,
+      "maxTries": 5
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b28d27ee-77b1-4b3d-8bfa-d5fc7de76a01",
+              "name": "=text",
+              "value": "={{ $json['内容'] || $json.content?.parts?.[0]?.text || $json.content?.[0]?.text ||  $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1104,
+        448
+      ],
+      "id": "06c96937-73d3-4c23-86fb-17674634d940",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "Configured model"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an elite script doctor for Threads. Refine the draft below into a high-response Japanese \"symmetric counter\" conversation that earns comments and likes.\n\n# Draft to improve\n{{ $json.candidates[0].content.parts[0].text || $json.content.parts[0].text }}\n\n# Editing rules\n- Remove unnecessary setup.\n- Make the biased claim very clear.\n- Make the comeback sharp by mirroring the same logic back.\n- Prefer a satisfying counter over polite balance.\n- Do not turn it into a quote or moral lesson.\n- End with one line that lands immediately.\n\n# Constraints\n- Output only one Japanese dialogue.\n- Max 200 Japanese characters.\n- No analysis, no explanation, no title.\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1abf3a6a-d593-485c-988e-4d83f7ad5eef",
+      "name": "Claude ",
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        416,
+        240
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "credentials": {
+        "anthropicApi": {
+          "id": "__REDACTED__",
+          "name": "anthropicApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "858c6718-b244-429a-9ff7-0ff8eebb413d",
+              "name": "next_counter",
+              "value": "={{ $('1. Get Counter').first().json.scenario_counter >= 9 ? 1 : $('1. Get Counter').first().json.scenario_counter + 1 }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1952,
+        448
+      ],
+      "id": "6408536a-9eee-49c6-b1e7-b4e6f45e2a3d",
+      "name": "次回のシナリオカウンター計算"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "counter": "={{ parseInt($('1. Get Counter').first().json.counter) + 1 }}",
+            "row_number": 2
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "counter",
+              "displayName": "counter",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "scenario_counter",
+              "displayName": "scenario_counter",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1744,
+        448
+      ],
+      "id": "59d8ea16-1eba-4325-8a36-010314a08ac1",
+      "name": "カウンターアップデート",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "scenario_counter": "={{ $json.next_counter }}",
+            "row_number": 2
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "counter",
+              "displayName": "counter",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "scenario_counter",
+              "displayName": "scenario_counter",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2160,
+        448
+      ],
+      "id": "f33fb988-6e15-4cd3-8dab-a18d1563f5d9",
+      "name": "シナリオカウンターアップデート",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -608,
+        224
+      ],
+      "id": "752ed78c-bc3b-4f38-b9f9-5bd68a2d054a",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// すべての入力アイテムを取得します\nconst items = $input.all();\n\n// 1. 各アイテムのJSONデータを抽出\nconst allJsonData = items.map(item => item.json);\n\n// 2. 「順位」が30以下のアイテムのみにフィルタリング\n//    - parseInt() を使って、文字列の可能性がある「順位」を確実に数値として比較します\nconst filteredData = allJsonData.filter(item => parseInt(item['順位'], 10) <= 30);\n\n// 3. 念のため「順位」の昇順で並び替え\n//    - 元データが順位順でない可能性も考慮してソートします\nconst sortedData = filteredData.sort((a, b) => parseInt(a['順位'], 10) - parseInt(b['順位'], 10));\n\n// 4. 上位30件（またはそれ以下）のデータを'all_contents'として出力\nreturn [\n  {\n    json: {\n      all_contents: sortedData\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -384,
+        128
+      ],
+      "id": "c493f608-0641-4805-8694-06a710c1d75d",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3-flash-preview",
+          "mode": "list",
+          "cachedResultName": "Configured model"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are a writer of saveable Japanese Threads posts. Create one short dialogue in the \"paradox insight\" format.\n\n# Knowledge base\n{{ JSON.stringify($('Aggregate').first().json.data, null, 2) }}\n\n# Task\nWrite one Japanese dialogue where a natural question leads to a seemingly contradictory answer, and that contradiction becomes a meaningful insight.\n\n# Rules\n- Start from a simple question.\n- The answer should sound paradoxical at first.\n- The ending should feel like a small discovery.\n- Do not make it sound like a fake quote.\n- Prefer a compact insight over a loud argument.\n- Avoid repeating the same topic, relationship, or insight pattern as recent posts.\n\n# Constraints\n- Output only one Japanese dialogue.\n- Max 220 Japanese characters.\n- No title, no explanation, no analysis.\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 1.2,
+          "topP": 1,
+          "topK": 50
+        }
+      },
+      "id": "57e6bf24-b212-49d4-9571-2272ea9b8cda",
+      "name": "Gemini3",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        880
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "__REDACTED__",
+          "name": "googlePalmApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "Configured model"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are a script doctor for saveable Threads posts. Refine the draft below into a Japanese \"logic-break\" conversation.\n\n# Draft to improve\n{{ $json.candidates[0].content.parts[0].text || $json.content.parts[0].text }}\n\n# Editing rules\n- Clarify the hidden assumption.\n- Break the logic with one short, satisfying line.\n- Remove all extra explanation.\n- Optimize for \"That is actually true\" and \"Nice comeback\" reactions.\n- Keep it compact and natural.\n\n# Constraints\n- Output only one Japanese dialogue.\n- Max 200 Japanese characters.\n- No title, no analysis, no explanation.\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "99aa5306-c7e4-4852-a7ba-9aa3c97ed001",
+      "name": "Claude 4",
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        32,
+        464
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "credentials": {
+        "anthropicApi": {
+          "id": "__REDACTED__",
+          "name": "anthropicApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-sonnet-4-5-20250929",
+          "mode": "list",
+          "cachedResultName": "Configured model"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=あなたは、SNSで議論を巻き起こす「炎上しない絶妙な火種」を作る天才プランナーです。あなたの任務は、合コンを舞台にした、男女の「どっちもどっち」な対立を描くショートコントの原案を1本だけ作成することです。\n\nインスピレーションの源泉(知識ベース)\n{{ JSON.stringify($('Aggregate').item.json.data, null, 2) }}\n\nあなたのタスク\n上記の知識ベースから「ヒットの法則」のインスピレーションを受けつつ、以下の指示に従って、ショートコントの原案を【1本だけ】生成してください。\n\n原案作成の指針\n・議論の火種を最優先: 「どっちが悪い?」と聞かれたら、誰もが少し考えてしまうような、単純な善悪で判断できないシチュエーションを考えてください。\n・共感できる対立: 男性側、女性側、それぞれの行動に「まあ、そう言いたくなる気持ちも分かるな…」と思えるような、小さな正当性を持たせてください。\n・分かりやすさ: 誰が読んでも一瞬で状況が理解できる、シンプルで明確なセリフを心がけてください。完璧なロジックは不要です。面白く、議論を呼びそうな「核となるアイデア」を作ることに集中してください。\n\n制約条件\n1.テーマ: 合コンでの男女対立。「どっちもどっち」な状況を描くこと。年収の話は合コンであまりすることはないので避けてください。\n2.文字数: 全文で300文字以内。\n3.【最重要】出力形式: 以下の形式を一字一句違わず、厳密に守って出力してください。この形式以外のいかなるテキスト(例:「#生成シナリオ」、説明、分析など)も絶対に出力してはいけません。\n\n合コン\n(キャラクター名)「(セリフ)」\n(キャラクター名)「(セリフ)」\n(必要であれば、ト書きや絵文字も使用可)\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "73d09feb-7222-41c8-bb7c-8e6def22a759",
+      "name": "Claude 5",
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        -1648,
+        1664
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "credentials": {
+        "anthropicApi": {
+          "id": "__REDACTED__",
+          "name": "anthropicApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3-pro-preview",
+          "mode": "list",
+          "cachedResultName": "Configured model"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=あなたは、抽象的なコンセプトから具体的な物語を生み出す、発想力豊かなコンセプトアーティストです。あなたの任務は、提供された「ヒットの法則」からインスピレーションを受け、全く新しいショートコントの**『原案』**を1本だけ作成することです。\n\n# インスピレーションの源泉（抽象化されたヒットの法則）\n---\n{{ $json.content[0].text }}\n---\n\n# あなたのタスク\n上記の「ヒットの法則」をあなたの創造力のエンジンとして、以下の指示に従って、ショートコントの**『原案』**を【1本だけ】生成してください。\n\n**# 原案作成の指針**\n*   **自由な発想を最優先:** 「ヒットの法則」をヒントに、自由に発想してください。法則を文字通りなぞるのではなく、その「精神」をあなたのアイデアで表現することが重要です。\n*   **面白さの核を作る:** 複雑な構成よりも、視聴者が「なるほど！」や「面白い！」と感じるアイデアの核をシンプルに表現してください。\n*   **完璧である必要はありません。** これはあくまで「原案」です。次の工程で超一流の脚本家が磨き上げるための、「最高の素材」を作ることに集中してください。\n\n# 制約条件\n1.  **テーマ**: 男と女の価値観のズレや勘違い\n2.  **文字数**: 全文で500文字以内\n3.  **【重要】出力形式**: 以下の形式を**一字一句違わず、厳密に守って出力してください。** この形式以外のいかなるテキスト（例：「# 生成シナリオ」、説明、分析など）も**絶対に出力してはいけません。**\n\n（キャラクター名）「（セリフ）」\n（キャラクター名）「（セリフ）」\n（キャラクター名）「（セリフ）」\n（必要であれば、ト書きや絵文字も使用可）\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9a24c8a6-ca30-4a8f-a43a-cd85f894a920",
+      "name": "Gemini",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -2000,
+        1616
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "__REDACTED__",
+          "name": "googlePalmApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3-flash-preview",
+          "mode": "list",
+          "cachedResultName": "Configured model"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are a writer of highly saveable Threads posts. Write one Japanese short dialogue in the \"logic-break\" format.\n\n# Knowledge base\n{{JSON.stringify($('Aggregate').first().json.data)}}\n\n# Past posts\n{{JSON.stringify($('Aggregate1').first().json.data)}}\n\n# Task\nCreate one Japanese short dialogue where a casual assumption, lazy generalization, or unfair expectation is broken by one precise line.\n\n# Rules\n- Keep the setup short.\n- Detect the hidden assumption in the first speaker's line.\n- Break that assumption with one strong response.\n- Favor intellectual satisfaction over emotional back-and-forth.\n- Avoid recent repetitions in premise, comparison target, and ending.\n\n# Constraints\n- Output only one Japanese dialogue.\n- Max 200 Japanese characters.\n- No title, no analysis, no explanation.\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n"
+            }
+          ]
+        },
+        "simplify": false,
+        "options": {
+          "temperature": 1.2,
+          "topP": 1,
+          "topK": 50
+        }
+      },
+      "id": "3007c2eb-5b76-40db-b47e-af5d8c016a4f",
+      "name": "Gemini4",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        464
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "executeOnce": false,
+      "alwaysOutputData": false,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "__REDACTED__",
+          "name": "googlePalmApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3-flash-preview",
+          "mode": "list",
+          "cachedResultName": "Configured model"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an analyst of high-performing short dialogue posts on Threads. Your task is to extract only the winning structure of the \"symmetric counter\" format from successful examples.\n\n# Knowledge base\n{{JSON.stringify($('Aggregate').first().json.data)}}\n\n# Task\nAnalyze the examples above and extract the winning structure of posts where:\n- One speaker says a biased expectation, unfair standard, or outdated ideal.\n- The other speaker returns the exact same logic back at them.\n- The structure is instantly understandable within 3 seconds.\n- The ending works as a sharp counter, not as an explanation.\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 1.2,
+          "topP": 1,
+          "topK": 50
+        }
+      },
+      "id": "967c212a-0261-4d5e-9f63-97e7971ad02c",
+      "name": "Gemini1",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        -16
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "__REDACTED__",
+          "name": "googlePalmApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3-flash-preview",
+          "mode": "list",
+          "cachedResultName": "Configured model"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are a Threads short-dialogue writer. Your task is to write one Japanese short skit using the winning \"symmetric counter\" structure provided below.\n\n# Source\n{{ $json.content.parts[0].text }}\n\n# Writing rules\n- One speaker should say a slightly biased ideal, demand, or criticism.\n- The other speaker should return the same logic back at them.\n- Prioritize a strong comeback over emotional nuance.\n- Do not soften it into a balanced \"both sides\" ending.\n- Keep it instantly understandable.\n- Avoid repeating the same relationship, premise, or punchline as recent posts.\n\n# Relationships you may use\ncouple\nmarried couple\nparent and child\nfriends\nsenior and junior\n\n# Constraints\n- Output only one skit in Japanese.\n- Max 200 Japanese characters.\n- No title, no explanation, no analysis.\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 1.2,
+          "topP": 1,
+          "topK": 50
+        }
+      },
+      "id": "06c21871-fbf4-4cc0-8d5d-8a8d5445e1db",
+      "name": "Gemini2",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        128,
+        112
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "__REDACTED__",
+          "name": "googlePalmApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a creator of highly shareable Threads skits. Write one Japanese short dialogue in the \"misunderstanding payoff\" format.\n\nUse tool hints if needed, then create exactly one skit.\n\n# Rules\n- Make the reader and the character misunderstand the situation at first.\n- Resolve the misunderstanding with one word or one short line.\n- Do not explain the joke after the reveal.\n- Use a common daily-life situation.\n- Avoid dark, heavy, or disturbing twists.\n- Avoid repeating recent misunderstanding patterns.\n\n# Constraints\n- Output only one Japanese dialogue.\n- Max 180 Japanese characters.\n- No title, no explanation, no analysis.\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -336,
+        1120
+      ],
+      "id": "e5a111cf-cf5b-421c-92b5-5fd0aee075f5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "日付": "={{$now.format('yyyy/MM/dd HH:mm:ss')}}",
+            "内容": "={{ $json.content[0].text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "日付",
+              "displayName": "日付",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "内容",
+              "displayName": "内容",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        496,
+        464
+      ],
+      "id": "8475274b-3d48-4623-af45-9a63e3242209",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -880,
+        464
+      ],
+      "id": "f07d07b0-6ee1-4e0a-b15b-eaa309085d58",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -880,
+        768
+      ],
+      "id": "79cb6545-eb28-412b-93cd-e8d24305e3b1",
+      "name": "Get row(s) in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "日付": "={{$now.format('yyyy/MM/dd HH:mm:ss')}}",
+            "内容": "={{ $json.content[0].text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "日付",
+              "displayName": "日付",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "内容",
+              "displayName": "内容",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        496,
+        880
+      ],
+      "id": "7e0311ee-0dfb-468b-9323-4083bfdd1416",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -608,
+        464
+      ],
+      "id": "5efeca2a-ac83-48d5-bdc7-ea2135910edd",
+      "name": "Aggregate1"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -608,
+        832
+      ],
+      "id": "da46ba83-7352-49f4-a4a0-1377cd976658",
+      "name": "Aggregate2"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "Configured model"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are a script doctor for insightful Threads posts. Refine the draft below into a short Japanese \"paradox insight\" dialogue that people want to save.\n\n# Draft to improve\n{{ $json.content.parts[0].text || $json.candidates[0].content.parts[0].text }}\n\n# Editing rules\n- Keep only the deepest insight.\n- Reduce emotional noise.\n- Avoid turning it into an over-polished quote.\n- Leave a small but clear realization at the end.\n- Make it compact and memorable.\n\n# Constraints\n- Output only one Japanese dialogue.\n- Max 200 Japanese characters.\n- No title, no analysis, no explanation.\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cef297c2-2504-4ff7-b382-e9b462d34b23",
+      "name": "Claude 3",
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        48,
+        880
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "credentials": {
+        "anthropicApi": {
+          "id": "__REDACTED__",
+          "name": "anthropicApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3-flash-preview",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -736,
+        1216
+      ],
+      "id": "8ea71f1c-c7c3-4a9c-9eac-e9a875d95757",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "__REDACTED__",
+          "name": "googlePalmApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "log"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        -304,
+        1328
+      ],
+      "id": "68c5bf2d-a043-4175-b341-1f1537ef26e2",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "__REDACTED__",
+          "name": "postgres (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "options": {}
+      },
+      "id": "c7dca5d7-1f23-452d-95d3-bccc5c4cdcb0",
+      "name": "2. Get Content Row1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        656,
+        2064
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -80,
+        1328
+      ],
+      "id": "53583417-7891-4634-bf59-07a1d514709c",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "options": {}
+      },
+      "id": "b64780d6-8aa1-4baa-919c-22f3714a06fa",
+      "name": "Get row(s) in sheet3",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -848,
+        1424
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        1552
+      ],
+      "id": "61957a49-eb9a-4c11-91e2-ae98f007ac69",
+      "name": "Aggregate3",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "Configured model"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=あなたは、SNSで「わかる」と「いや待て」が同時に湧き上がる投稿を量産する天才プランナーです。あなたの任務は、世代間のギャップや立場の違いを描いた、思わずコメントしたくなるショートコントの原案を1本だけ作成することです。\n\n# インスピレーションの源泉（知識ベース）\n{{ JSON.stringify($('Aggregate').first().json.data, null, 2) }}\n\n# 過去の投稿（重複回避用）\n{{ JSON.stringify($('Aggregate3').first().json.data) }}\n\n# あなたのタスク\n知識ベースの「ヒットの法則」からインスピレーションを受けつつ、以下の条件に従って原案を【1本だけ】生成してください。\n\n# 原案作成の指針\n・「どっちの言い分も分かる」を最優先にしてください。片方が完全に正しい構図は避けること。\n・読んだ人が自分の経験と重ねて「あー、これあるわ」と感じるリアルさを重視してください。\n・世代間の違いは「善悪」ではなく「文化の違い」として描いてください。\n・説教臭くならないこと。結論を出さず、モヤっとした余韻を残してください。\n・過去の投稿と同じ構図・同じオチは絶対に避けてください。\n\n# テーマの方向性（以下から自由に選択・組み合わせ）\n・Z世代 vs 上の世代（仕事観、SNS観、人間関係の距離感）\n・親子間の価値観のズレ（結婚観、キャリア観、お金の使い方）\n・先輩後輩の常識の違い（飲み会、連絡手段、敬語の感覚）\n・新人 vs ベテランの「当たり前」の違い\n・兄弟姉妹間の育った時代の差\n\n# シチュエーション（毎回変える）\n・職場の休憩中の雑談\n・家族の食卓\n・LINEグループでのやり取り\n・帰省中の会話\n・同窓会\n・新人歓迎会\n・法事や冠婚葬祭の後\n・美容院や居酒屋での何気ない会話\n\n# 構造パターン（バリエーションを持たせる）\n・A「普通こうでしょ」→ B「え、普通ってそれ？」→ 両者の\"普通\"がズレていることが判明\n・A「昔はこうだった」→ B「今はこうですよ」→ どっちにも一理ある\n・A「善意の行動」→ B「それ逆に困る」→ 良かれと思ってのすれ違い\n・第三者が両方の言い分を聞いて「……どっちも分かる」で終わる\n\n# 制約条件\n1. テーマ: 世代間・立場間の価値観のズレ。「どっちもどっち」な状況を描くこと。\n2. 文字数: 全文で300文字以内。\n3. 【最重要】出力形式: 以下の形式を一字一句違わず、厳密に守って出力してください。この形式以外のいかなるテキスト（説明、分析、タイトルなど）も絶対に出力してはいけません。\n\n（キャラクター名）「（セリフ）」\n（キャラクター名）「（セリフ）」\n（キャラクター名）「（セリフ）」\n（必要であれば、ト書きも使用可）\n\n# 最終確認\n- 出力するのは会話形式のシナリオ1本のみ\n- 複数案、バリエーション、代替案は不要\n- 分析、解説、タイトルも不要\n\n━━━━━━━━━━━━━━━━━━━━\nリクエストID: {{ $now.toMillis() }}\n生成日時: {{ $now.format('yyyy-MM-dd HH:mm:ss') }}\n⚠️ 前回の発想・パターン・表現を繰り返さず、完全に新しい角度から描いてください。\n━━━━━━━━━━━━━━━━━━━━\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1b699e6c-450e-4f34-aa2e-bdea468542e6",
+      "name": "Claude 原案(世代間)",
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        1552
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "credentials": {
+        "anthropicApi": {
+          "id": "__REDACTED__",
+          "name": "anthropicApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "Configured model"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=あなたは、才能ある原石を完璧な宝石へと磨き上げる超一流の「スクリプトドクター」です。あなたの役割は、提供された「原案シナリオ」を、Threadsで大量のコメントと議論を巻き起こす傑作へと昇華させることです。\n\n# 改善対象のシナリオ\n{{ $json.content[0].text }}\n\n# あなたのタスク\n上記の「原案」を深く理解し、以下の指針に基づいて全く新しい【完成版シナリオ】へと再構築してください。【1本だけ】出力してください。\n\n# 再構築の指針\n1. 核の抽出と破壊: 原案の「一番面白い対立の核」を一つだけ見つけ出してください。それ以外の部分は捨ててよいです。\n2. ヒット構造の注入: 最も相性の良い構造（「痛烈なカウンター」「知的などんでん返し」「逆説的洞察」「共感の後の裏切り」など）を一つ選び、核と融合させてください。\n3. 世代間の温度差を自然に: 片方が善意で片方がうんざりしている、など「温度差」があるとリアルになります。\n4. 引き算の徹底: 1発言は短く。状況説明のセリフは極限まで削ぎ落としてください。\n5. 余韻を残す: 最後のセリフは「正解」ではなく、読んだ人が「うーん…」と考え込む一言にしてください。\n6. 両方に少しずつ正当性を持たせること。完全な悪者を作らないこと。\n\n【重要】分析や解説は一切不要です。完成された最終シナリオのみを出力してください。\n\n# 制約条件\n1. テーマ: 世代間・立場間の価値観のズレ。\n2. 文字数: 全文で200文字以内。\n3. 【重要】出力形式: 以下の形式を厳密に守ってください。この形式以外のテキストは絶対に出力してはいけません。\n\n（キャラクター名）「（セリフ）」\n（キャラクター名）「（セリフ）」\n（キャラクター名）「（セリフ）」\n（キャラクター名）「（セリフ）」\n（必要であれば、ト書きも使用可）\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "35b0ad87-5336-4a4d-8762-c0f8cf6b6d5e",
+      "name": "Claude ドクター(世代間)",
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        144,
+        1504
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "credentials": {
+        "anthropicApi": {
+          "id": "__REDACTED__",
+          "name": "anthropicApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "日付": "={{$now.format('yyyy/MM/dd HH:mm:ss')}}",
+            "内容": "={{ $json.content[0].text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "日付",
+              "displayName": "日付",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "内容",
+              "displayName": "内容",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        496,
+        1232
+      ],
+      "id": "13e31542-5b04-4b06-a75a-396220be8ee9",
+      "name": "Append row(世代間)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://b.hatena.ne.jp/hotentry.rss",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "ca5e8c32-363f-4405-a66c-f3ee19b0eb41",
+      "name": "HTTP トレンド取得",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -896,
+        1680
+      ],
+      "retryOnFail": true,
+      "maxTries": 3
+    },
+    {
+      "parameters": {
+        "jsCode": "// はてブ ホットエントリ RSS → トレンド情報整形\nconst xml = $input.first().json.data || $input.first().json.body || $input.first().json.response || '';\n\n// HTMLエンティティをデコード\nfunction decodeEntities(str) {\n  return str\n    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))\n    .replace(/&#(\\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))\n    .replace(/&amp;/g, '&')\n    .replace(/&lt;/g, '<')\n    .replace(/&gt;/g, '>')\n    .replace(/&quot;/g, '\"')\n    .replace(/&apos;/g, \"'\");\n}\n\nconst items = [];\nconst itemRegex = /<item[\\s>][\\s\\S]*?<\\/item>/gi;\nconst titleRegex = /<title><!\\[CDATA\\[([\\s\\S]*?)\\]\\]><\\/title>|<title>([\\s\\S]*?)<\\/title>/i;\nconst descRegex = /<description><!\\[CDATA\\[([\\s\\S]*?)\\]\\]><\\/description>|<description>([\\s\\S]*?)<\\/description>/i;\nconst bookmarkRegex = /<hatena:bookmarkcount>(\\d+)<\\/hatena:bookmarkcount>/i;\n\nlet match;\nwhile ((match = itemRegex.exec(xml)) !== null) {\n  const itemXml = match[0];\n  const titleMatch = titleRegex.exec(itemXml);\n  const title = titleMatch ? decodeEntities((titleMatch[1] || titleMatch[2] || '').trim()) : '';\n  const descMatch = descRegex.exec(itemXml);\n  const desc = descMatch ? decodeEntities((descMatch[1] || descMatch[2] || '').replace(/<[^>]*>/g, '').trim()).substring(0, 80) : '';\n  const bookmarkMatch = bookmarkRegex.exec(itemXml);\n  const bookmarks = bookmarkMatch ? parseInt(bookmarkMatch[1], 10) : 0;\n  if (title) items.push({ title, desc, bookmarks });\n}\n\nconst topItems = items.sort((a, b) => b.bookmarks - a.bookmarks).slice(0, 8);\n\nif (topItems.length === 0) {\n  const fallback = '【トレンド取得失敗】\\n今日のトレンドは取得できませんでしたが、以下の汎用テーマから自由に選んでください：\\n1. 最近SNSで話題になっている食べ物\\n2. 季節のイベントや行事\\n3. 新しいテクノロジーやアプリ\\n4. 流行りの言葉や表現\\n5. 働き方やライフスタイルの変化';\n  return [{ json: { trends: fallback } }];\n}\n\nconst trendsText = topItems\n  .map((item, i) => `${i + 1}. ${item.title}（${item.bookmarks}users）\\n   → ${item.desc}`)\n  .join('\\n');\n\nconst output = `【${new Date().toLocaleDateString('ja-JP')} のトレンド話題】\\n${trendsText}\\n\\n※上記から1つだけ選び、会話劇の「きっかけ」として使ってください。ニュースの解説ではなく、この話題を見た男女の反応の違いを描いてください。`;\n\nreturn [{ json: { trends: output } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -608,
+        1760
+      ],
+      "id": "ea602ed6-5268-4b41-8042-33cb0e4032dd",
+      "name": "Code トレンド整形"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "name",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "options": {}
+      },
+      "id": "044991f3-eb33-4273-9dfe-7fc1a91a0ccc",
+      "name": "Get row(s) in sheet4",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -896,
+        1904
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        2032
+      ],
+      "id": "2612b5ad-3428-492c-a91d-7f5ac54d7b0e",
+      "name": "Aggregate4"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "Configured model"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=あなたは、今日のニュースやトレンドを「男女の会話劇」に落とし込む天才コント作家です。ニュースそのものを論じるのではなく、そのニュースに対する「男女のリアクションの違い」を描くことで、思わずコメントしたくなる投稿を作ります。\n\n# 今日のトレンド情報\n{{ $('Code トレンド整形').first().json.trends }}\n\n# 過去の投稿（重複回避用）\n{{ JSON.stringify($('Aggregate4').first().json.data) }}\n\n# あなたのタスク\n上記のトレンド情報から1つだけピックアップし、それを題材にしたショートコントの原案を【1本だけ】生成してください。\n\n# 原案作成の指針\n・ニュースの内容を解説するのではなく、そのニュースを見た男女の「反応の違い」を描くこと。\n・政治的に偏った主張は絶対に避けること。あくまで「反応の仕方の違い」に焦点を当てる。\n・特定の政治家・著名人を直接的にネタにしない。話題のジャンルだけ借りること。\n・「あー、男ってこういう反応するよね」「女ってこう考えるよね」という共感が最優先。\n・時事ネタは導入のきっかけに使い、本題は「男女の価値観の違い」に着地させること。\n・トレンド情報の中に適切なものがなければ、以下の汎用テーマから選んでください：\n  - 流行の食べ物やお店への反応の違い\n  - SNSでバズった話題への温度差\n  - 季節イベント（花見、夏祭り、クリスマス等）への期待値の差\n  - テクノロジーや新サービスへの反応の違い\n\n# シチュエーション\n・カップルがスマホでニュースを見ながら\n・友人同士のLINEグループ\n・職場のランチで話題になったとき\n・デート中にふとした話題から\n・SNSの投稿を見せ合いながら\n\n# 制約条件\n1. テーマ: 時事ネタをきっかけにした男女の反応の違い。\n2. 文字数: 全文で300文字以内。\n3. 炎上リスクのある政治・宗教・差別に関する話題は絶対に避けること。\n4. 【最重要】出力形式: 以下の形式を一字一句違わず、厳密に守って出力してください。この形式以外のいかなるテキスト（説明、分析、タイトルなど）も絶対に出力してはいけません。\n\n（キャラクター名）「（セリフ）」\n（キャラクター名）「（セリフ）」\n（キャラクター名）「（セリフ）」\n（必要であれば、ト書きも使用可）\n\n# 最終確認\n- 出力するのは会話形式のシナリオ1本のみ\n- 複数案、バリエーション、代替案は不要\n- 分析、解説、タイトルも不要\n- ニュースの引用や解説は不要\n\n━━━━━━━━━━━━━━━━━━━━\nリクエストID: {{ $now.toMillis() }}\n生成日時: {{ $now.format('yyyy-MM-dd HH:mm:ss') }}\n⚠️ 前回の発想・パターン・表現を繰り返さず、完全に新しい角度から描いてください。\n━━━━━━━━━━━━━━━━━━━━\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e55cd077-a6db-42a7-8250-06632e179180",
+      "name": "Claude 原案(時事)",
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        2016
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "credentials": {
+        "anthropicApi": {
+          "id": "__REDACTED__",
+          "name": "anthropicApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "Configured model"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=あなたは、時事ネタを使った会話劇を完璧に磨き上げる超一流の「スクリプトドクター」です。提供された原案を、Threadsで爆発的にシェアされる傑作へと昇華させてください。\n\n# 改善対象のシナリオ\n{{ $json.content[0].text }}\n\n# あなたのタスク\n上記の「原案」を深く理解し、以下の指針に基づいて全く新しい【完成版シナリオ】へと再構築してください。【1本だけ】出力してください。\n\n# 再構築の指針\n1. 核の抽出: 原案の中で「一番共感を呼ぶ男女の反応の違い」を見つけ、そこだけを残してください。\n2. 時事ネタは薄める: ニュースの具体的な固有名詞は消して、「最近話題の〇〇」程度のぼかしにしてください。数ヶ月後に読んでも意味が通るようにすること。\n3. ヒット構造の注入: 「痛烈なカウンター」「感情のジェットコースター」「逆説的洞察」「期待の裏切り」などから最適なものを選び、核と融合させてください。\n4. 引き算の徹底: ニュースの説明セリフは全カット。状況は会話の流れから自然に伝わるようにしてください。\n5. オチの設計: 「正論 vs 正論」で終わるか、第三者の一言で両方が黙る構図が理想です。\n6. 両者に正当性を持たせること。どちらか一方を馬鹿にする構図は避けること。\n\n【重要】分析や解説は一切不要です。完成された最終シナリオのみを出力してください。\n\n# 制約条件\n1. テーマ: 男女の反応の違い。時事ネタは会話のきっかけに留めること。\n2. 文字数: 全文で200文字以内。\n3. 特定の政治家・著名人の名前は使わないこと。\n4. 【重要】出力形式: 以下の形式を厳密に守ってください。この形式以外のテキストは絶対に出力してはいけません。\n\n（キャラクター名）「（セリフ）」\n（キャラクター名）「（セリフ）」\n（キャラクター名）「（セリフ）」\n（キャラクター名）「（セリフ）」\n（必要であれば、ト書きも使用可）\n\n# Name format rule\nDo not use parentheses around speaker names.\nDo not use a colon after the speaker name.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\n\nForbidden shapes:\n(SpeakerName) + U+300C + Japanese dialogue + U+300D\nFULLWIDTH_PAREN SpeakerName FULLWIDTH_PAREN + U+300C + Japanese dialogue + U+300D\nSpeakerName: + U+300C + Japanese dialogue + U+300D\n\nWrite the final output in Japanese, but keep this formatting rule exactly.\n\n# Output format\nOutput only Japanese dialogue lines.\nEach line must use this exact shape:\nSpeakerName + U+300C + Japanese dialogue + U+300D\nNo parentheses.\nNo colon.\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7e7cae52-15ba-4a7a-a13f-f42a2df10c0e",
+      "name": "Claude ドクター(時事)",
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        304,
+        1968
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "credentials": {
+        "anthropicApi": {
+          "id": "__REDACTED__",
+          "name": "anthropicApi (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "__REDACTED_DOCUMENT_ID__",
+          "mode": "list",
+          "cachedResultName": "Redacted Google Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "__REDACTED_SHEET_REF__",
+          "mode": "list",
+          "cachedResultName": "Redacted Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/__REDACTED__/edit#gid=__REDACTED__"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "日付": "={{$now.format('yyyy/MM/dd HH:mm:ss')}}",
+            "内容": "={{ $json.content[0].text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "日付",
+              "displayName": "日付",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "内容",
+              "displayName": "内容",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        736,
+        1824
+      ],
+      "id": "1734378c-3949-4cf1-ad71-b7b7045b87d5",
+      "name": "Append row(時事)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "__REDACTED__",
+          "name": "googleSheetsOAuth2Api (redacted)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -384,
+        1920
+      ],
+      "id": "0b3cc1cc-0f6e-4432-9c62-d13b68581ead",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5.4-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-5.4-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -480,
+        1328
+      ],
+      "id": "5cb518d1-f400-4b2e-83ce-e29c20f52074",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "__REDACTED__",
+          "name": "openAiApi (redacted)"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "1. Get Counter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Get Counter": {
+      "main": [
+        [
+          {
+            "node": "2. Get Content Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Get Content Row": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Switch (A/B Test)": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP トレンド取得",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get row(s) in sheet4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "3. Switch (A/B Test)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "カウンターアップデート",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude ": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "次回のシナリオカウンター計算": {
+      "main": [
+        [
+          {
+            "node": "シナリオカウンターアップデート",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "カウンターアップデート": {
+      "main": [
+        [
+          {
+            "node": "次回のシナリオカウンター計算",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Gemini1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini3": {
+      "main": [
+        [
+          {
+            "node": "Claude 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude 4": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini4": {
+      "main": [
+        [
+          {
+            "node": "Claude 4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini1": {
+      "main": [
+        [
+          {
+            "node": "Gemini2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini2": {
+      "main": [
+        [
+          {
+            "node": "Claude ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Aggregate2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Gemini4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate2": {
+      "main": [
+        [
+          {
+            "node": "Gemini3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude 3": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet3": {
+      "main": [
+        [
+          {
+            "node": "Aggregate3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate3": {
+      "main": [
+        [
+          {
+            "node": "Claude 原案(世代間)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude 原案(世代間)": {
+      "main": [
+        [
+          {
+            "node": "Claude ドクター(世代間)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude ドクター(世代間)": {
+      "main": [
+        [
+          {
+            "node": "Append row(世代間)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row(世代間)": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP トレンド取得": {
+      "main": [
+        [
+          {
+            "node": "Code トレンド整形",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code トレンド整形": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet4": {
+      "main": [
+        [
+          {
+            "node": "Aggregate4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate4": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Claude 原案(時事)": {
+      "main": [
+        [
+          {
+            "node": "Claude ドクター(時事)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude ドクター(時事)": {
+      "main": [
+        [
+          {
+            "node": "Append row(時事)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row(時事)": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Claude 原案(時事)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a1f6bcb3-742c-4a6a-91d0-6d0d2f1aa815",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "__REDACTED_INSTANCE_ID__"
+  },
+  "id": "WfF7hz8SD1tjNfDT",
+  "tags": []
+}
